@@ -5,7 +5,7 @@
   "name": "Offene Entitäten",
   "version": "2.0.0",
   "minAndroidSdk": 24,
-  "minAppVersion": 2026.12.2 (383),
+  "minAppVersion": 2026.12.2,
   "entryClass": "de.kiosk.openentities.OpenEntitiesPlugin",
   "description": "Overlay, das über beliebigen Bildschirmschonern live Home-Assistant-Entitäten mit einem bestimmten Zustand anzeigt, z. B. offene Fenster oder eingeschaltete Lichter. Filter und feste Entitäten sind frei wählbar, Position, Größe und Hintergrund einstellbar. Die Treffer erscheinen live unter „Readings“.",
   "author": "arnetho",
