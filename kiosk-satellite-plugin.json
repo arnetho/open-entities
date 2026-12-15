@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "open-entities",
+  "name": "Offene Entitäten",
+  "version": "2.0.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": 2026.12.2 (383),
+  "entryClass": "de.kiosk.openentities.OpenEntitiesPlugin",
+  "description": "Overlay, das über beliebigen Bildschirmschonern live Home-Assistant-Entitäten mit einem bestimmten Zustand anzeigt, z. B. offene Fenster oder eingeschaltete Lichter. Filter und feste Entitäten sind frei wählbar, Position, Größe und Hintergrund einstellbar. Die Treffer erscheinen live unter „Readings“.",
+  "author": "arnetho",
+  "license": "Apache-2.0",
+  "capabilities": [
+    "overlay",
+    "host.read",
+    "ha",
+    "entities"
+  ],
+  "settings": [
+    {
+      "key": "showOn",
+      "type": "select",
+      "title": "Anzeigen auf",
+      "default": "Bildschirmschoner",
+      "options": [
+        "Bildschirmschoner",
+        "Dashboard",
+        "Immer"
+      ],
+      "group": "Anzeige",
+      "description": "Bildschirmschoner = nur über jedem Bildschirmschoner, solange er aktiv ist. Dashboard = nur über dem Dashboard. Immer = überall, auch über Menüs und Kamera-Ansichten."
+    },
+    {
+      "key": "hideWhenEmpty",
+      "type": "boolean",
+      "title": "Ausblenden, wenn nichts zutrifft",
+      "default": false,
+      "group": "Anzeige",
+      "description": "Aus: Das Widget zeigt dann den Text „Alles in Ordnung“. An: Es verschwindet komplett."
+    },
+    {
+      "key": "title",
+      "type": "string",
+      "title": "Überschrift",
+      "default": "Status",
+      "group": "Anzeige",
+      "description": "Überschrift auf dem Bildschirmschoner. Leer lassen, um sie auszublenden. Sie steht auch in der Liste der Bildschirmschoner-Modi."
+    },
+    {
+      "key": "emptyText",
+      "type": "string",
+      "title": "Text, wenn nichts zutrifft",
+      "default": "Alles in Ordnung",
+      "group": "Anzeige"
+    },
+    {
+      "key": "filters",
+      "type": "list",
+      "title": "Filter",
+      "group": "Filter",
+      "addTitle": "Filter hinzufügen",
+      "maxItems": 8,
+      "description": "Jeder Filter zeigt eine Gruppe von Entitäten an. Beispiele: Fenster offen = binary_sensor, Geräteklasse window, Zustand on. Lichter an = light, Zustand on. Alles mit „window“ im Namen = Domain alle, Name enthält window, Zustand on.",
+      "row": {
+        "title": "label",
+        "subtitle": [
+          "contains",
+          "deviceClass",
+          "domain"
+        ]
+      },
+      "default": [
+        {
+          "label": "Fenster offen",
+          "domain": "binary_sensor",
+          "deviceClass": "window",
+          "state": "on"
+        }
+      ],
+      "fields": [
+        {
+          "key": "label",
+          "type": "string",
+          "title": "Beschriftung",
+          "required": true
+        },
+        {
+          "key": "domain",
+          "type": "select",
+          "title": "Domain",
+          "options": [
+            "binary_sensor",
+            "light",
+            "switch",
+            "lock",
+            "cover",
+            "fan",
+            "media_player",
+            "input_boolean",
+            "climate",
+            "sensor",
+            "alle"
+          ],
+          "description": "alle = Entitäten aller Domains (sinnvoll zusammen mit „Name enthält“)."
+        },
+        {
+          "key": "deviceClass",
+          "type": "string",
+          "title": "Geräteklasse (optional)",
+          "description": "z. B. window, door, garage_door, motion, smoke. Leer = alle Entitäten der Domain."
+        },
+        {
+          "key": "contains",
+          "type": "string",
+          "title": "Name enthält (optional)",
+          "description": "Sucht ohne Beachtung der Groß-/Kleinschreibung in der Entity-ID und im Namen, z. B. window. Mehrere Begriffe mit Komma trennen: window, fenster."
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "title": "Zustand",
+          "default": "on",
+          "description": "Zustand, bei dem die Entität erscheint: on, open, unlocked, playing …"
+        }
+      ]
+    },
+    {
+      "key": "fixed",
+      "type": "list",
+      "title": "Feste Entitäten",
+      "group": "Feste Entitäten",
+      "addTitle": "Entität hinzufügen",
+      "maxItems": 16,
+      "default": [],
+      "description": "Einzelne Entitäten, die zusätzlich zu den Filtern erscheinen, sobald sie den gewählten Zustand haben, z. B. light.flur im Zustand on.",
+      "row": {
+        "title": "entity",
+        "subtitle": [
+          "name",
+          "state"
+        ]
+      },
+      "fields": [
+        {
+          "key": "entity",
+          "type": "entity",
+          "title": "Entität",
+          "required": true
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "title": "Zustand",
+          "default": "on",
+          "description": "Zustand, bei dem die Entität angezeigt wird: on, open, unlocked, home …"
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "title": "Anzeigename (optional)",
+          "description": "Leer = Name aus Home Assistant."
+        }
+      ]
+    },
+    {
+      "key": "fixedLabel",
+      "type": "string",
+      "title": "Überschrift der festen Entitäten",
+      "default": "Weitere Entitäten",
+      "group": "Feste Entitäten",
+      "description": "Leer lassen, um die Überschrift auszublenden."
+    },
+    {
+      "key": "vertical",
+      "type": "select",
+      "title": "Position senkrecht",
+      "default": "Unten",
+      "options": [
+        "Oben",
+        "Unten"
+      ],
+      "group": "Position & Größe"
+    },
+    {
+      "key": "horizontal",
+      "type": "select",
+      "title": "Position waagerecht",
+      "default": "Mitte",
+      "options": [
+        "Links",
+        "Mitte",
+        "Rechts"
+      ],
+      "group": "Position & Größe"
+    },
+    {
+      "key": "size",
+      "type": "number",
+      "title": "Größe",
+      "default": 100,
+      "min": 30,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "group": "Position & Größe",
+      "description": "100 % ist die Standardgröße, kleiner und größer möglich. Wirkt auf Schrift und Abstände."
+    },
+    {
+      "key": "textColor",
+      "type": "color",
+      "title": "Textfarbe",
+      "default": "#FFFFFF",
+      "group": "Farben"
+    },
+    {
+      "key": "accentColor",
+      "type": "color",
+      "title": "Akzentfarbe",
+      "default": "#FFB74D",
+      "group": "Farben"
+    },
+    {
+      "key": "widgetColor",
+      "type": "color",
+      "title": "Hintergrund",
+      "default": "#202020",
+      "group": "Farben"
+    },
+    {
+      "key": "widgetOpacity",
+      "type": "number",
+      "title": "Hintergrund-Deckkraft",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "group": "Farben",
+      "description": "0 % = durchsichtig, 100 % = deckend."
+    },
+    {
+      "key": "customTemplate",
+      "type": "string",
+      "title": "Eigenes Template (optional)",
+      "default": "",
+      "group": "Erweitert",
+      "description": "Ersetzt alle Filter und festen Entitäten. Muss eine Liste von Namen liefern, z. B. {{ expand('group.fenster') | selectattr('state','eq','on') | map(attribute='name') | list | tojson }}"
+    }
+  ],
+  "commands": []
+}
